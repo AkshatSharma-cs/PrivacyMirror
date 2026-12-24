@@ -1,6 +1,7 @@
 import crypto from 'node:crypto'
 
 const DEFAULT_TRUSTED_ORIGINS = [
+  'https://privacy-mirror.vercel.app',
   'http://localhost:5173',
   'http://127.0.0.1:5173',
 ]
@@ -9,8 +10,11 @@ export function getEnv() {
   const nodeEnv = process.env.NODE_ENV || 'development'
   const port = Number(process.env.PORT || 3001)
   const geminiApiKey = process.env.GEMINI_API_KEY || ''
-  const trustedOrigins = (process.env.TRUSTED_ORIGINS || DEFAULT_TRUSTED_ORIGINS.join(','))
+  const configuredOrigins = (process.env.TRUSTED_ORIGINS || '')
     .split(',').map(origin => origin.trim()).filter(Boolean)
+  const trustedOrigins = [...new Set([...DEFAULT_TRUSTED_ORIGINS, ...configuredOrigins].map(origin => {
+    try { return new URL(origin).origin } catch { return origin }
+  }))]
   const emailVerificationEnabled = process.env.ENABLE_EMAIL_VERIFICATION === 'true'
   const emailVerificationSecret = process.env.EMAIL_VERIFICATION_SECRET ||
     (nodeEnv !== 'production' && emailVerificationEnabled ? crypto.randomBytes(32).toString('hex') : '')

@@ -25,7 +25,7 @@ Check each provider's current free-tier limits, terms, and privacy requirements 
 
 | Variable | Where | Required | Description |
 |---|---|---:|---|
-| `TRUSTED_ORIGINS` | Render | Yes for production | Comma-separated frontend origins, including the deployed Vercel URL. |
+| `TRUSTED_ORIGINS` | Render | Optional | Additional comma-separated frontend origins. The deployed `https://privacy-mirror.vercel.app` origin is allowed by default. |
 | `VITE_API_BASE_URL` | Vercel | Optional | Backend base URL if you do not use the Vercel rewrite proxy. |
 | `GEMINI_API_KEY` | Render | Optional | Enables AI summaries; deterministic output is used when absent or unavailable. |
 | `GEMINI_MODEL` | Render | Optional | Gemini model name; defaults to `gemini-3.8-flash`. |

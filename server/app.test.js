@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
 import { createApp } from './app.js'
+import { getEnv } from './config/env.js'
 
 const waitForXonSlot = () => new Promise(resolve => setTimeout(resolve, 850))
 
@@ -56,4 +57,21 @@ test('/api/scan reports total provider outage without returning simulated record
     assert.equal(payload.sourcesChecked.every(source => !source.ok), true)
     assert.equal(Object.hasOwn(payload, 'data'), false)
   } finally { await new Promise(resolve => server.close(resolve)); global.fetch = original }
+})
+
+test('default deployment CORS allows the verified Vercel origin alongside configured origins', async () => {
+  const previous = process.env.TRUSTED_ORIGINS
+  process.env.TRUSTED_ORIGINS = 'https://custom.example/path'
+  const server = createServer(createApp(getEnv()))
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
+  try {
+    const response = await fetch(`http://127.0.0.1:${server.address().port}/health`, { headers: { Origin: 'https://privacy-mirror.vercel.app' } })
+    assert.equal(response.status, 200)
+    assert.equal(response.headers.get('access-control-allow-origin'), 'https://privacy-mirror.vercel.app')
+    assert.ok(getEnv().trustedOrigins.includes('https://custom.example'))
+  } finally {
+    await new Promise(resolve => server.close(resolve))
+    if (previous === undefined) delete process.env.TRUSTED_ORIGINS
+    else process.env.TRUSTED_ORIGINS = previous
+  }
 })
