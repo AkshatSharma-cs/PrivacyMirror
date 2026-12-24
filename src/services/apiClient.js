@@ -1,4 +1,5 @@
 import { API_BASE_URL } from '../constants/api'
+import { buildFetchOptions } from './requestOptions'
 
 class ApiError extends Error {
   constructor(message, status) {
@@ -16,9 +17,7 @@ async function request(path, options = {}) {
   let response
   try {
     response = await fetch(`${API_BASE_URL}${path}`, {
-      headers: { 'Content-Type': 'application/json', ...options.headers },
-      ...options,
-      signal: controller.signal,
+      ...buildFetchOptions(options, controller.signal),
     })
   } catch (error) {
     if (error.name === 'AbortError') {
