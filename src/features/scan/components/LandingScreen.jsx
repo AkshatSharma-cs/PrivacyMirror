@@ -81,7 +81,7 @@ export default function LandingScreen({ onScan, serverError = '' }) {
             ))}
           </div>
         </div>
-        <div className={styles.demoNote}>Any other email generates a unique randomised result.</div>
+        <div className={styles.demoNote}>Results come from the sources checked; some lookups may be incomplete.</div>
       </div>
     </div>
   )

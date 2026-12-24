@@ -1,6 +1,6 @@
-import { PROFILES, generateFallback } from '../data/profiles.js'
 import { lookupAll } from './leakService.js'
 import { DATA_TYPE_WEIGHT } from './riskWeights.js'
+import { buildProfileSummary } from './profileSummary.js'
 
 const SEVERITY_WEIGHT = {
   clean: 0,
@@ -74,8 +74,6 @@ export function scoreMetadata(score) {
 
 export async function buildScanProfile(email) {
   const lookup = await lookupAll(email)
-  const demo = lookup.dataMode === 'demo'
-  const base = demo ? (PROFILES[email] || generateFallback(email)) : { timeline: [], actions: [], profile: '' }
   const breaches = lookup.breaches || []
   const creepyScore = calculateExposureScore(breaches, lookup.infostealer, lookup.dataMode)
   const metadata = scoreMetadata(creepyScore)
@@ -85,12 +83,12 @@ export async function buildScanProfile(email) {
   if (lookup.dataMode === 'demo' && creepyScore > 0) metadata.headline = `Demo data: ${metadata.headline}`
   const timeline = breaches.map(b => ({ year: b.year || new Date().getFullYear(), event: b.name, detail: `${b.types?.join(', ') || 'Exposed data'}${b.sources?.length ? ` · Sources: ${b.sources.join(', ')}` : ''}`, type: 'breach' }))
   return {
-    ...base, ...metadata, creepyScore, breaches, infostealer: lookup.infostealer,
+    ...metadata, creepyScore, breaches, infostealer: lookup.infostealer,
     dataMode: lookup.dataMode, sourcesChecked: lookup.sourcesChecked,
     lookupTimestamp: new Date().toISOString(),
-    timeline: timeline.length ? timeline : base.timeline || [],
-    profile: demo ? `Simulated demo profile for ${email}. No live results were available for this lookup.` : 'No confirmed personal traits can be inferred from breach metadata alone. Review the exposed data types and prioritize account security.',
-    actions: base.actions?.length ? base.actions : [
+    timeline,
+    profile: buildProfileSummary({ breaches, infostealer: lookup.infostealer, sourcesChecked: lookup.sourcesChecked, dataMode: lookup.dataMode }),
+    actions: [
       { title: 'Change exposed passwords', detail: 'Use unique passwords for affected services and change them from a trusted device.' },
       { title: 'Enable stronger sign-in', detail: 'Use passkeys or app-based two-factor authentication where available.' },
     ],
