@@ -9,7 +9,7 @@ class ApiError extends Error {
 
 async function request(path, options = {}) {
   const controller = new AbortController()
-  const timeout = setTimeout(() => controller.abort(), 15000)
+  const timeout = setTimeout(() => controller.abort(), options.timeoutMs || 15000)
   const abortFromCaller = () => controller.abort()
   options.signal?.addEventListener('abort', abortFromCaller, { once: true })
 
@@ -48,16 +48,16 @@ export function scanEmail(email, signal) {
   return request('/api/scan', {
     method: 'POST',
     signal,
+    timeoutMs: 25000,
+    headers: sessionStorage.getItem('privacyMirrorVerification')
+      ? { 'x-verification-token': sessionStorage.getItem('privacyMirrorVerification') }
+      : {},
     body: JSON.stringify({ email }),
   })
 }
 
-export function analysePassword(password, signal) {
-  return request('/api/password', {
-    method: 'POST',
-    signal,
-    body: JSON.stringify({ password }),
-  }).then(payload => payload.data)
+export function startEmailVerification(email) {
+  return request('/api/verify/start', { method: 'POST', body: JSON.stringify({ email }) })
 }
 
 export function analyseURL(url, signal) {

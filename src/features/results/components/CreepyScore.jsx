@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import styles from './CreepyScore.module.css'
 
-export default function CreepyScore({ score, label, color, headline }) {
+export default function CreepyScore({ score, label, color, headline, dataMode, hasBreaches }) {
   const [animScore, setAnimScore] = useState(0)
 
   const r = 70
@@ -55,9 +55,9 @@ export default function CreepyScore({ score, label, color, headline }) {
 
       <div className={styles.info}>
         <h2 className={styles.headline} style={{ color }}>{headline}</h2>
-        <p className={styles.sub}>
-          Your digital footprint is being aggregated, sold, and cross-referenced across data broker networks and dark web marketplaces right now.
-        </p>
+        <p className={styles.sub}>{dataMode === 'live' && hasBreaches
+          ? 'This score summarizes breach records returned by the live sources checked for this lookup.'
+          : 'This score reflects the available lookup results and does not indicate current activity on data broker or dark web sites.'}</p>
       </div>
     </div>
   )

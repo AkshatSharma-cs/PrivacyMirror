@@ -1,162 +1,65 @@
 # Privacy Mirror
 
-**AMD Slingshot Hackathon — AI + Cybersecurity Track**
+Privacy Mirror is a React 18 + Vite frontend with an Express 5 API. It checks breach and infostealer sources, calculates a risk score from exposed data types, and presents prioritized remediation. Third-party lookups can be incomplete or unavailable; results identify their mode and provenance.
 
-Privacy Mirror is an AI-powered digital footprint reconstruction tool. Enter an email address and the app combines local demo profiles, live breach lookup data, and Gemini-generated analysis to surface breach history, dark-web-style threat intel, and an inferred personality profile.
+## Architecture
 
----
+- `src/` contains the Vite app and browser-side tools.
+- `server/` contains the Express API, source adapters, deterministic analysis, and demo data.
+- `POST /api/scan` runs enabled source adapters concurrently with a five-second source timeout, merges breach matches, and returns `dataMode`, `sourcesChecked`, `infostealer`, and provenance for each breach.
+- Source results are cached for 15 minutes under a SHA-256 hash of the normalized email. Raw email addresses and passwords are not written to application logs.
+- Successful responses use `live` or `partial` to describe lookup coverage, not certainty that an account is safe or compromised. If all enabled providers fail, the API returns 503; if all fail and at least one is rate limited, it returns 429 with safe per-provider statuses. It does not substitute demo records for a failed live lookup.
+- AI analysis receives the merged lookup metadata and data mode. It does not receive the scanned email. Invalid model output falls back to deterministic analysis.
+- Password strength analysis runs in the browser with zxcvbn. The breach check sends only the first five characters of a SHA-1 hash to the HIBP Pwned Passwords range API.
 
-## What It Does
+## Sources and limits
 
-Privacy Mirror makes invisible digital exposure visible and actionable. The app shows:
+- **XposedOrNot**: unauthenticated breach analytics lookup. The public service documents a free usage limit of roughly 1–2 requests per second and about 100 requests per day per IP; limits can change. The adapter handles 404 as clean and 429 as rate limited, and applies a conservative per-process request pace and daily cap. Multiple backend instances do not share this in-memory cap.
+- **Hudson Rock Cavalier**: community OSINT search-by-email endpoint. An optional API key is sent as a header. The adapter only returns masked computer/login fields; it never returns plaintext credentials. Endpoint access, response shape, and permitted use can change.
+- **Have I Been Pwned**: optional breached-account lookup, enabled only when `HIBP_API_KEY` is configured. Results are deduplicated with XposedOrNot. A 404 means no breach matches from this source.
+- **HIBP Pwned Passwords**: browser-side range query with `Add-Padding: true`; only a five-character hash prefix is sent. The password itself is not sent to this app's server.
 
-- a creepy exposure score
-- a breach timeline and breach list
-- an AI-generated profile inference
-- threat intelligence for the exposed data
-- password-strength analysis
-- phishing URL analysis
+Check each provider's current free-tier limits, terms, and privacy requirements before commercial use. This project does not guarantee exhaustive breach coverage or monitor dark-web activity.
 
----
+## Environment variables
 
-## Tech Stack
+| Variable | Where | Required | Description |
+|---|---|---:|---|
+| `TRUSTED_ORIGINS` | Render | Yes for production | Comma-separated frontend origins, including the deployed Vercel URL. |
+| `VITE_API_BASE_URL` | Vercel | Optional | Backend base URL if you do not use the Vercel rewrite proxy. |
+| `GEMINI_API_KEY` | Render | Optional | Enables AI summaries; deterministic output is used when absent or unavailable. |
+| `GEMINI_MODEL` | Render | Optional | Gemini model name; defaults to `gemini-3.8-flash`. |
+| `HIBP_API_KEY` | Render | Optional | Enables Have I Been Pwned breach lookups. |
+| `HUDSONROCK_API_KEY` | Render | Optional | Adds the API key header to Hudson Rock lookups. |
+| `ENABLE_EMAIL_VERIFICATION` | Render | Optional, default off | Set to `true` to require an email-bound, 15-minute signed verification token for non-demo scans. |
+| `EMAIL_VERIFICATION_SECRET` | Render | Required when verification is enabled | Secret used to sign verification tokens. Use a long random value. |
+| `PUBLIC_APP_URL` | Render | Optional | Frontend origin used to construct local development verification links. |
 
-- Frontend: React 18 + Vite
-- Styling: CSS Modules
-- Backend: Node.js + Express
-- AI: Google Gemini 3.6 Flash via the OpenAI-compatible endpoint with structured JSON mode
-- Real breach source: BreachDirectory via RapidAPI (with dual HIBP & RapidAPI schema normalization)
-- Environment config: dotenv-based local configuration
+## Local development
 
----
-
-## How Gemini Is Used
-
-Gemini is used as a prompt-driven reasoning layer for the app’s analysis features.
-
-### Prompting techniques used
-
-The project uses several prompt-engineering techniques directly in the backend:
-
-- Role prompting: the model is told to act as a privacy-inference writer, threat-intelligence analyst, or phishing analyst.
-- Context injection: the prompt includes the email, breach metadata, exposure score, and URL details.
-- Output-format conditioning: the model is instructed to return plain text for profile generation and strict JSON (`response_format: { type: 'json_object' }`) for threat and phishing analysis.
-- Constraint prompting: the prompts explicitly tell the model to avoid inventing private facts and to be conservative when the evidence is weak.
-- Reasoning token budgeting: increased `max_tokens` (1200) to account for Gemini 3.6 Flash reasoning tokens without truncating structured JSON outputs.
-
-### Did we use function calling or RAG?
-
-- Function calling: not currently used.
-- RAG: not currently used.
-
-The current integration is a prompt-and-response pattern with structured output, plus fallback logic when the API is unavailable or returns invalid content.
-
----
-
-## Real Breach Source
-
-The app supports live breach lookups using BreachDirectory on RapidAPI with a robust normalizer:
-
-- **Dual-Schema Parsing**: Seamlessly processes both RapidAPI BreachDirectory payload structures (`sources`, `hash_password`, `password`, `sha1`, `md5`) and HaveIBeenPwned (HIBP) formats.
-- **Defensive Source Extraction**: Defensively handles domain lists formatted as arrays or comma-separated strings.
-- **Data Integrity**: Preserves undated leaks as `year: null` rather than fabricating fictitious dates, ensuring the Timeline chart displays clean historical data.
-- **Dynamic Severity**: Computes exposure severity dynamically based on sensitive data classes (e.g. plaintext passwords, hashes, cards, SSNs).
-- **Fallback**: If the API lookup fails or the key is missing, the app falls back to local profiles and breach pools so demos stay reliable.
-
----
-
-## Project Structure
-
-```text
-privacy-mirror/
-├── server/
-│   ├── app.js
-│   ├── config/env.js
-│   ├── routes/api.js
-│   ├── services/
-│   │   ├── aiService.js
-│   │   ├── breachService.js
-│   │   ├── breachService.test.js
-│   │   └── passwordService.js
-│   └── data/profiles.js
-├── src/
-│   ├── App.jsx
-│   ├── services/
-│   │   └── apiClient.js
-│   └── features/...
-├── server.js
-├── package.json
-└── .env
-```
-
----
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18+
-- A Gemini API key from Google AI Studio
-- A BreachDirectory API key from RapidAPI (optional but recommended for live breach lookups)
-
-### Installation
-
-```bash
+```sh
 npm install
-```
-
-### Environment Variables
-
-Create a `.env` file with:
-
-```env
-GEMINI_API_KEY=your-gemini-key
-GEMINI_MODEL=gemini-3.6-flash
-BREACH_DIRECTORY_API_KEY=your-breach-directory-key
-BREACH_DIRECTORY_ENDPOINT=https://breachdirectory.p.rapidapi.com/
-TRUSTED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
-```
-
-### Running Locally
-
-Run the backend and frontend in separate terminals:
-
-```bash
 npm run dev:api
-```
-
-```bash
 npm run dev
 ```
 
-Open the Vite URL shown in the terminal, typically `http://localhost:5173`.
+The API listens on port `3001` by default and Vite on `5173`. A `.env` file can hold local variables; it is ignored by Git.
 
-### Running Tests
+## Deployment
 
-Execute the Node test runner to verify breach directory parsing and profile fallback logic:
+1. Deploy the repository to Render as a Node web service. Use `npm install` for the build command and `npm start` for the start command.
+2. Set Render environment variables, especially `TRUSTED_ORIGINS` to the exact Vercel origin. Add any source and AI keys you choose to use.
+3. `vercel.json` forwards requests to `https://privacy-mirror.onrender.com`. Keep the rewrite proxy enabled, or set `VITE_API_BASE_URL` in Vercel to the backend origin.
+4. Deploy the frontend to Vercel with `npm run build` and `dist` as the output directory. The rewrite forwards `/api/*` and `/health` to Render.
+5. Verify `/health`, then scan with a test address and confirm each result's source badges and data mode.
 
-```bash
-npm test
+When email verification is enabled, local development prints a signed link to the API console. `deliverVerificationLink` is the transport interface; connect it to a transactional email provider before enabling verification in production. Production intentionally refuses to use console logging as an email transport.
+
+## Verification
+
+```sh
+npm run build
+node --test
 ```
 
----
-
-## Notes
-
-- The app uses Gemini 3.6 Flash for profile writing, threat-intel summarization, and phishing analysis.
-- The breach lookup path is backed by BreachDirectory with multi-schema normalizer fallback.
-- The app includes deterministic fallbacks so it remains usable even if external APIs are unreachable.
-
----
-
-## Built With
-
-- React
-- Vite
-- Express
-- Google Gemini 3.6 Flash
-- RapidAPI / BreachDirectory
-
----
-
-*Built for AMD Slingshot Hackathon · AI + Cybersecurity Track*
+Tests use mocked provider responses; they do not make lookups for real email addresses.

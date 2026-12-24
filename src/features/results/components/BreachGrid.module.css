@@ -85,3 +85,6 @@
 .cleanIcon {
   font-size: 16px;
 }
+.badges { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
+.badge, .demoBadge { font: 9px var(--mono); padding: 3px 6px; border: 1px solid var(--border2); color: var(--cyan); border-radius: 2px; }
+.demoBadge { color: var(--yellow); border-color: var(--yellow); }

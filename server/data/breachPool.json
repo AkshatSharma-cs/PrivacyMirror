@@ -1,0 +1,1668 @@
+[
+  {
+    "name": "Facebook",
+    "year": 2021,
+    "records": "533m",
+    "types": [
+      "Email",
+      "Phone",
+      "Name",
+      "Location",
+      "DOB"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "Instagram",
+    "year": 2020,
+    "records": "235m",
+    "types": [
+      "Email",
+      "Phone",
+      "Username",
+      "Bio"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "LinkedIn",
+    "year": 2021,
+    "records": "700m",
+    "types": [
+      "Email",
+      "Name",
+      "Phone",
+      "Job title"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Twitter",
+    "year": 2022,
+    "records": "400m",
+    "types": [
+      "Email",
+      "Phone",
+      "Username"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Snapchat",
+    "year": 2014,
+    "records": "4.6m",
+    "types": [
+      "Username",
+      "Phone partial"
+    ],
+    "severity": "low"
+  },
+  {
+    "name": "Tumblr",
+    "year": 2013,
+    "records": "65m",
+    "types": [
+      "Email",
+      "Password hash"
+    ],
+    "severity": "low"
+  },
+  {
+    "name": "MySpace",
+    "year": 2008,
+    "records": "360m",
+    "types": [
+      "Email",
+      "Username",
+      "Password hash"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "Badoo",
+    "year": 2013,
+    "records": "112m",
+    "types": [
+      "Email",
+      "Name",
+      "DOB",
+      "Country"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "WhatsApp",
+    "year": 2022,
+    "records": "487m",
+    "types": [
+      "Phone",
+      "Country"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Telegram",
+    "year": 2020,
+    "records": "42m",
+    "types": [
+      "Phone",
+      "Username",
+      "Name"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "Discord",
+    "year": 2023,
+    "records": "760k",
+    "types": [
+      "Email",
+      "Username",
+      "Password hash"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "TikTok",
+    "year": 2022,
+    "records": "1b",
+    "types": [
+      "Email",
+      "Phone",
+      "DOB",
+      "Username"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "Plenty of Fish",
+    "year": 2016,
+    "records": "98m",
+    "types": [
+      "Email",
+      "Username",
+      "DOB",
+      "Location"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "MeetMe",
+    "year": 2018,
+    "records": "2.4m",
+    "types": [
+      "Email",
+      "Password hash"
+    ],
+    "severity": "low"
+  },
+  {
+    "name": "The Pirate Bay",
+    "year": 2021,
+    "records": "1.3m",
+    "types": [
+      "Email",
+      "Username",
+      "IP address"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "RARBG",
+    "year": 2022,
+    "records": "850k",
+    "types": [
+      "Email",
+      "Username",
+      "Password hash"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "1337x",
+    "year": 2020,
+    "records": "600k",
+    "types": [
+      "Email",
+      "Username",
+      "Password hash"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "YTS",
+    "year": 2019,
+    "records": "2.5m",
+    "types": [
+      "Email",
+      "Username",
+      "Password hash",
+      "IP address"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "Pastebin (scrape)",
+    "year": 2022,
+    "records": "4.7m",
+    "types": [
+      "Email",
+      "Password plaintext"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "Nulled.to",
+    "year": 2016,
+    "records": "1m",
+    "types": [
+      "Email",
+      "Username",
+      "Password hash",
+      "IP address"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "RaidForums",
+    "year": 2022,
+    "records": "478k",
+    "types": [
+      "Email",
+      "Username",
+      "Password hash",
+      "IP address"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "BreachForums",
+    "year": 2023,
+    "records": "212k",
+    "types": [
+      "Email",
+      "Username",
+      "Password hash"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Cracking.org",
+    "year": 2020,
+    "records": "321k",
+    "types": [
+      "Email",
+      "Username",
+      "Password hash"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "Torrentz2",
+    "year": 2021,
+    "records": "430k",
+    "types": [
+      "Email",
+      "Username",
+      "IP address"
+    ],
+    "severity": "low"
+  },
+  {
+    "name": "FitGirl Repacks",
+    "year": 2022,
+    "records": "180k",
+    "types": [
+      "Email",
+      "Username"
+    ],
+    "severity": "low"
+  },
+  {
+    "name": "Streaming-Freak",
+    "year": 2020,
+    "records": "890k",
+    "types": [
+      "Email",
+      "Password hash",
+      "IP address"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "Yahoo",
+    "year": 2016,
+    "records": "3b",
+    "types": [
+      "Email",
+      "Password hash",
+      "DOB",
+      "Phone"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "Hotmail",
+    "year": 2016,
+    "records": "272m",
+    "types": [
+      "Email",
+      "Password hash"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "AOL",
+    "year": 2014,
+    "records": "2.4m",
+    "types": [
+      "Email",
+      "Password hash",
+      "Name"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "Gmail (Google+)",
+    "year": 2018,
+    "records": "52.5m",
+    "types": [
+      "Email",
+      "Name",
+      "Occupation",
+      "Age"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Adobe",
+    "year": 2013,
+    "records": "153m",
+    "types": [
+      "Email",
+      "Password hash",
+      "Username"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "Canva",
+    "year": 2019,
+    "records": "137m",
+    "types": [
+      "Email",
+      "Name",
+      "Password hash"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "Dropbox",
+    "year": 2012,
+    "records": "68m",
+    "types": [
+      "Email",
+      "Password hash"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "Trello",
+    "year": 2024,
+    "records": "15m",
+    "types": [
+      "Email",
+      "Username",
+      "Full name"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "Slack",
+    "year": 2015,
+    "records": "500k",
+    "types": [
+      "Email",
+      "Password hash",
+      "Username"
+    ],
+    "severity": "low"
+  },
+  {
+    "name": "Zoom",
+    "year": 2020,
+    "records": "500k",
+    "types": [
+      "Email",
+      "Password hash"
+    ],
+    "severity": "low"
+  },
+  {
+    "name": "GitHub",
+    "year": 2020,
+    "records": "2m",
+    "types": [
+      "Email",
+      "Username",
+      "Password hash"
+    ],
+    "severity": "low"
+  },
+  {
+    "name": "Bitly",
+    "year": 2014,
+    "records": "9.3m",
+    "types": [
+      "Email",
+      "Username",
+      "Password hash"
+    ],
+    "severity": "low"
+  },
+  {
+    "name": "Gravatar",
+    "year": 2020,
+    "records": "167m",
+    "types": [
+      "Email",
+      "Username"
+    ],
+    "severity": "low"
+  },
+  {
+    "name": "Mailchimp",
+    "year": 2023,
+    "records": "133k",
+    "types": [
+      "Email",
+      "Name"
+    ],
+    "severity": "low"
+  },
+  {
+    "name": "Lastpass",
+    "year": 2022,
+    "records": "25m",
+    "types": [
+      "Email",
+      "Password vault",
+      "MFA seeds"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "Okta",
+    "year": 2023,
+    "records": "134k",
+    "types": [
+      "Email",
+      "Name",
+      "Username"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Microsoft",
+    "year": 2022,
+    "records": "65k",
+    "types": [
+      "Email",
+      "Name",
+      "Company data"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "Netflix",
+    "year": 2023,
+    "records": "1.1m",
+    "types": [
+      "Email",
+      "Password hash"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "Spotify",
+    "year": 2020,
+    "records": "380m",
+    "types": [
+      "Email",
+      "Username",
+      "Country"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "Last.fm",
+    "year": 2012,
+    "records": "43m",
+    "types": [
+      "Email",
+      "Password hash",
+      "Username"
+    ],
+    "severity": "low"
+  },
+  {
+    "name": "Deezer",
+    "year": 2022,
+    "records": "229m",
+    "types": [
+      "Email",
+      "Name",
+      "DOB",
+      "Gender"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Dailymotion",
+    "year": 2016,
+    "records": "85.2m",
+    "types": [
+      "Email",
+      "Password hash"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "Dubsmash",
+    "year": 2018,
+    "records": "162m",
+    "types": [
+      "Email",
+      "Username",
+      "Password hash"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "SoundCloud",
+    "year": 2019,
+    "records": "175m",
+    "types": [
+      "Email",
+      "Username",
+      "Password hash"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "500px",
+    "year": 2018,
+    "records": "14.8m",
+    "types": [
+      "Email",
+      "Name",
+      "Password hash"
+    ],
+    "severity": "low"
+  },
+  {
+    "name": "Wattpad",
+    "year": 2020,
+    "records": "268m",
+    "types": [
+      "Email",
+      "Name",
+      "Password hash",
+      "DOB"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Dailyhunt",
+    "year": 2021,
+    "records": "13m",
+    "types": [
+      "Email",
+      "Phone",
+      "Name"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "PlayStation",
+    "year": 2011,
+    "records": "77m",
+    "types": [
+      "Email",
+      "Name",
+      "DOB",
+      "Address",
+      "Card"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "Steam",
+    "year": 2011,
+    "records": "35m",
+    "types": [
+      "Email",
+      "Password hash",
+      "Username"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "Xbox",
+    "year": 2021,
+    "records": "10m",
+    "types": [
+      "Email",
+      "Username",
+      "Gamertag"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "EA Games",
+    "year": 2021,
+    "records": "50m",
+    "types": [
+      "Email",
+      "Username",
+      "Password hash"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "Ubisoft",
+    "year": 2020,
+    "records": "3.5m",
+    "types": [
+      "Email",
+      "Username",
+      "Password hash"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "Zynga",
+    "year": 2019,
+    "records": "173m",
+    "types": [
+      "Email",
+      "Username",
+      "Password hash",
+      "Phone"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Minecraft",
+    "year": 2020,
+    "records": "7m",
+    "types": [
+      "Email",
+      "Username",
+      "Password hash"
+    ],
+    "severity": "low"
+  },
+  {
+    "name": "Roblox",
+    "year": 2020,
+    "records": "100m",
+    "types": [
+      "Email",
+      "Username",
+      "DOB"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "Evony",
+    "year": 2016,
+    "records": "29m",
+    "types": [
+      "Email",
+      "Username",
+      "IP address"
+    ],
+    "severity": "low"
+  },
+  {
+    "name": "Nexon",
+    "year": 2016,
+    "records": "13m",
+    "types": [
+      "Email",
+      "Username",
+      "DOB",
+      "Password hash"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "RockYou",
+    "year": 2009,
+    "records": "32m",
+    "types": [
+      "Email",
+      "Password plaintext"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "eBay",
+    "year": 2014,
+    "records": "145m",
+    "types": [
+      "Email",
+      "Name",
+      "DOB",
+      "Address"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Amazon",
+    "year": 2020,
+    "records": "228m",
+    "types": [
+      "Email",
+      "Name",
+      "Phone",
+      "Address"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Target",
+    "year": 2013,
+    "records": "110m",
+    "types": [
+      "Email",
+      "Name",
+      "Card",
+      "Address"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "Home Depot",
+    "year": 2014,
+    "records": "56m",
+    "types": [
+      "Email",
+      "Card partial"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "Walmart",
+    "year": 2021,
+    "records": "1.3m",
+    "types": [
+      "Email",
+      "Name",
+      "Address",
+      "Phone"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Shein",
+    "year": 2018,
+    "records": "6.42m",
+    "types": [
+      "Email",
+      "Password hash"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "Wish",
+    "year": 2020,
+    "records": "2.28m",
+    "types": [
+      "Email",
+      "Name",
+      "Phone",
+      "Address"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Etsy",
+    "year": 2022,
+    "records": "89m",
+    "types": [
+      "Email",
+      "Name",
+      "Address"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "Shopify",
+    "year": 2020,
+    "records": "200",
+    "types": [
+      "Email",
+      "Name",
+      "Address",
+      "Order history"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "GameStop",
+    "year": 2021,
+    "records": "14m",
+    "types": [
+      "Email",
+      "Name",
+      "Phone",
+      "Card partial"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Kickstarter",
+    "year": 2014,
+    "records": "5.6m",
+    "types": [
+      "Email",
+      "Name",
+      "Password hash"
+    ],
+    "severity": "low"
+  },
+  {
+    "name": "DoorDash",
+    "year": 2019,
+    "records": "4.9m",
+    "types": [
+      "Email",
+      "Name",
+      "Phone",
+      "Address"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Uber Eats",
+    "year": 2022,
+    "records": "2.7m",
+    "types": [
+      "Email",
+      "Name",
+      "Phone",
+      "Address"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Deliveroo",
+    "year": 2021,
+    "records": "3.7m",
+    "types": [
+      "Email",
+      "Name",
+      "Phone",
+      "Address"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Just Eat",
+    "year": 2020,
+    "records": "2.5m",
+    "types": [
+      "Email",
+      "Name",
+      "Phone",
+      "Address"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Zomato",
+    "year": 2017,
+    "records": "17m",
+    "types": [
+      "Email",
+      "Name",
+      "Password hash"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "Swiggy",
+    "year": 2020,
+    "records": "3.5m",
+    "types": [
+      "Email",
+      "Phone",
+      "Name",
+      "Address"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Marriott",
+    "year": 2018,
+    "records": "500m",
+    "types": [
+      "Email",
+      "Name",
+      "DOB",
+      "Passport",
+      "Address"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "British Airways",
+    "year": 2018,
+    "records": "500k",
+    "types": [
+      "Email",
+      "Name",
+      "Card",
+      "Address"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "EasyJet",
+    "year": 2020,
+    "records": "9m",
+    "types": [
+      "Email",
+      "Travel data",
+      "Card partial"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Ticketmaster",
+    "year": 2024,
+    "records": "560m",
+    "types": [
+      "Email",
+      "Name",
+      "Card partial",
+      "Address"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "MakeMyTrip",
+    "year": 2021,
+    "records": "6.8m",
+    "types": [
+      "Email",
+      "Name",
+      "Phone",
+      "Passport"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Cleartrip",
+    "year": 2022,
+    "records": "7m",
+    "types": [
+      "Email",
+      "Name",
+      "Phone",
+      "Travel history"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "OYO",
+    "year": 2020,
+    "records": "1.5m",
+    "types": [
+      "Email",
+      "Phone",
+      "Name",
+      "Location"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Experian",
+    "year": 2020,
+    "records": "24m",
+    "types": [
+      "Email",
+      "Name",
+      "Address",
+      "SSN partial"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "PayPal",
+    "year": 2022,
+    "records": "35k",
+    "types": [
+      "Email",
+      "Name",
+      "DOB",
+      "Address",
+      "SSN"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "Cash App",
+    "year": 2022,
+    "records": "8.2m",
+    "types": [
+      "Name",
+      "Stock activity",
+      "Account number"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Robinhood",
+    "year": 2021,
+    "records": "7m",
+    "types": [
+      "Email",
+      "Name",
+      "Phone"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Coinbase",
+    "year": 2021,
+    "records": "6k",
+    "types": [
+      "Email",
+      "Name",
+      "DOB",
+      "Address"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "Binance",
+    "year": 2022,
+    "records": "1m",
+    "types": [
+      "Email",
+      "Phone",
+      "2FA codes"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "Revolut",
+    "year": 2022,
+    "records": "50k",
+    "types": [
+      "Email",
+      "Name",
+      "Phone",
+      "Card partial"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "Wise",
+    "year": 2022,
+    "records": "300k",
+    "types": [
+      "Email",
+      "Name",
+      "Address",
+      "DOB"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Klarna",
+    "year": 2021,
+    "records": "90k",
+    "types": [
+      "Email",
+      "Name",
+      "Purchase history"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "JusPay",
+    "year": 2020,
+    "records": "35m",
+    "types": [
+      "Email",
+      "Card partial",
+      "Name"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "MobiKwik",
+    "year": 2021,
+    "records": "3.5m",
+    "types": [
+      "Email",
+      "Phone",
+      "Address",
+      "Card partial"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "Paytm",
+    "year": 2020,
+    "records": "3.4m",
+    "types": [
+      "Email",
+      "Phone",
+      "Name"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "MyFitnessPal",
+    "year": 2018,
+    "records": "150m",
+    "types": [
+      "Email",
+      "Username",
+      "Password hash"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "Fitbit",
+    "year": 2021,
+    "records": "61m",
+    "types": [
+      "Email",
+      "Name",
+      "DOB",
+      "Health data"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Garmin",
+    "year": 2020,
+    "records": "1m",
+    "types": [
+      "Email",
+      "Name",
+      "Fitness data"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "Medibank",
+    "year": 2022,
+    "records": "9.7m",
+    "types": [
+      "Email",
+      "Name",
+      "DOB",
+      "Health records"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "23andMe",
+    "year": 2023,
+    "records": "6.9m",
+    "types": [
+      "Email",
+      "Name",
+      "DNA ancestry",
+      "Location"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "Practo",
+    "year": 2020,
+    "records": "6.8m",
+    "types": [
+      "Email",
+      "Phone",
+      "Medical history"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "Chegg",
+    "year": 2018,
+    "records": "40m",
+    "types": [
+      "Email",
+      "Name",
+      "Password hash",
+      "DOB"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "Mathway",
+    "year": 2020,
+    "records": "25m",
+    "types": [
+      "Email",
+      "Password hash"
+    ],
+    "severity": "low"
+  },
+  {
+    "name": "Quora",
+    "year": 2018,
+    "records": "100m",
+    "types": [
+      "Email",
+      "Name",
+      "Password hash"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "Duolingo",
+    "year": 2023,
+    "records": "2.6m",
+    "types": [
+      "Email",
+      "Name",
+      "Username",
+      "Language"
+    ],
+    "severity": "low"
+  },
+  {
+    "name": "Coursera",
+    "year": 2020,
+    "records": "10m",
+    "types": [
+      "Email",
+      "Name",
+      "Country"
+    ],
+    "severity": "low"
+  },
+  {
+    "name": "Udemy",
+    "year": 2021,
+    "records": "22m",
+    "types": [
+      "Email",
+      "Name",
+      "Phone"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "Unacademy",
+    "year": 2020,
+    "records": "11m",
+    "types": [
+      "Email",
+      "Name",
+      "Phone",
+      "DOB"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Byju's",
+    "year": 2021,
+    "records": "1.5m",
+    "types": [
+      "Email",
+      "Phone",
+      "Name",
+      "Address"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Vedantu",
+    "year": 2021,
+    "records": "687k",
+    "types": [
+      "Email",
+      "Phone",
+      "Name"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "Stack Overflow",
+    "year": 2019,
+    "records": "1m",
+    "types": [
+      "Email",
+      "Username",
+      "Password hash"
+    ],
+    "severity": "low"
+  },
+  {
+    "name": "Ashley Madison",
+    "year": 2015,
+    "records": "30m",
+    "types": [
+      "Email",
+      "Name",
+      "Address",
+      "Sexual preference"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "Zoosk",
+    "year": 2020,
+    "records": "30m",
+    "types": [
+      "Email",
+      "Name",
+      "DOB"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Fling",
+    "year": 2011,
+    "records": "40m",
+    "types": [
+      "Email",
+      "Username",
+      "DOB",
+      "Sexual preference"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "BeNaughty",
+    "year": 2013,
+    "records": "1.8m",
+    "types": [
+      "Email",
+      "Username",
+      "DOB"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Mate1",
+    "year": 2016,
+    "records": "27.3m",
+    "types": [
+      "Email",
+      "Password hash",
+      "DOB",
+      "Gender"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Shaadi.com",
+    "year": 2020,
+    "records": "2.8m",
+    "types": [
+      "Email",
+      "Name",
+      "Phone",
+      "DOB",
+      "Religion"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "BigBasket",
+    "year": 2020,
+    "records": "20m",
+    "types": [
+      "Email",
+      "Phone",
+      "Name",
+      "Address"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Flipkart",
+    "year": 2021,
+    "records": "1.5m",
+    "types": [
+      "Email",
+      "Name",
+      "Phone",
+      "Address"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Dunzo",
+    "year": 2022,
+    "records": "3.5m",
+    "types": [
+      "Email",
+      "Phone",
+      "Name"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Domino's India",
+    "year": 2021,
+    "records": "180m",
+    "types": [
+      "Email",
+      "Phone",
+      "Address",
+      "Order history"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "Air India",
+    "year": 2021,
+    "records": "4.5m",
+    "types": [
+      "Email",
+      "Name",
+      "Passport",
+      "Card partial"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "HDFC Bank",
+    "year": 2021,
+    "records": "6m",
+    "types": [
+      "Email",
+      "Phone",
+      "Account partial"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "upGrad",
+    "year": 2022,
+    "records": "1.7m",
+    "types": [
+      "Email",
+      "Phone",
+      "Name"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "Naukri.com",
+    "year": 2021,
+    "records": "17m",
+    "types": [
+      "Email",
+      "Name",
+      "Phone",
+      "Resume data"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "PolicyBazaar",
+    "year": 2022,
+    "records": "100m",
+    "types": [
+      "Email",
+      "Phone",
+      "Name",
+      "Policy data"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "SpiceJet",
+    "year": 2020,
+    "records": "1.2m",
+    "types": [
+      "Email",
+      "Name",
+      "Phone",
+      "Booking data"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "BookMyShow",
+    "year": 2019,
+    "records": "700k",
+    "types": [
+      "Email",
+      "Name",
+      "Phone"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "Ola",
+    "year": 2021,
+    "records": "7m",
+    "types": [
+      "Email",
+      "Phone",
+      "Name",
+      "Location history"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Rapido",
+    "year": 2020,
+    "records": "1.8m",
+    "types": [
+      "Email",
+      "Phone",
+      "Name"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "T-Mobile",
+    "year": 2023,
+    "records": "37m",
+    "types": [
+      "Email",
+      "Name",
+      "Phone",
+      "Account PIN"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "AT&T",
+    "year": 2024,
+    "records": "73m",
+    "types": [
+      "Email",
+      "SSN",
+      "DOB",
+      "Account passcode"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "Twilio",
+    "year": 2022,
+    "records": "1.9k",
+    "types": [
+      "Email",
+      "Phone",
+      "Name"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "Samsung",
+    "year": 2022,
+    "records": "190m",
+    "types": [
+      "Email",
+      "Name",
+      "DOB",
+      "Address"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Nvidia",
+    "year": 2022,
+    "records": "71k",
+    "types": [
+      "Email",
+      "Password hash",
+      "Username"
+    ],
+    "severity": "low"
+  },
+  {
+    "name": "Houzz",
+    "year": 2018,
+    "records": "48.9m",
+    "types": [
+      "Email",
+      "Name",
+      "City",
+      "Password hash"
+    ],
+    "severity": "medium"
+  },
+  {
+    "name": "Verifications.io",
+    "year": 2019,
+    "records": "763m",
+    "types": [
+      "Email",
+      "Name",
+      "Phone",
+      "Address"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "Data&Leads Inc",
+    "year": 2017,
+    "records": "44m",
+    "types": [
+      "Email",
+      "Name",
+      "Phone",
+      "Address"
+    ],
+    "severity": "high"
+  },
+  {
+    "name": "Collection #1",
+    "year": 2019,
+    "records": "773m",
+    "types": [
+      "Email",
+      "Password hash"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "AntiPublic",
+    "year": 2016,
+    "records": "458m",
+    "types": [
+      "Email",
+      "Password hash"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "Exploit.in",
+    "year": 2016,
+    "records": "593m",
+    "types": [
+      "Email",
+      "Password hash"
+    ],
+    "severity": "critical"
+  },
+  {
+    "name": "Pemiblanc",
+    "year": 2018,
+    "records": "111m",
+    "types": [
+      "Email",
+      "Password hash"
+    ],
+    "severity": "high"
+  }
+]

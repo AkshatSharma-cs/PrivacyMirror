@@ -5,6 +5,9 @@
 }
 
 .card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
   background: var(--surface);
   border: 1px solid var(--border2);
   border-left: 3px solid var(--red);

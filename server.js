@@ -6,10 +6,10 @@ import { getEnv } from './server/config/env.js'
 process.stdout.on('error', () => {})
 process.stderr.on('error', () => {})
 process.on('uncaughtException', error => {
-  fs.appendFileSync('server-crash.log', `${new Date().toISOString()} uncaughtException ${error.stack || error.message}\n`)
+  fs.appendFileSync('server-crash.log', `${new Date().toISOString()} uncaughtException ${error?.name || 'Error'}\n`)
 })
 process.on('unhandledRejection', error => {
-  fs.appendFileSync('server-crash.log', `${new Date().toISOString()} unhandledRejection ${error?.stack || error}\n`)
+  fs.appendFileSync('server-crash.log', `${new Date().toISOString()} unhandledRejection ${error?.name || 'Error'}\n`)
 })
 process.on('exit', code => {
   fs.appendFileSync('server-crash.log', `${new Date().toISOString()} exit ${code}\n`)

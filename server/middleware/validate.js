@@ -1,4 +1,4 @@
-import { sanitizeEmail, sanitizeText, sanitizeUrl } from '../utils/sanitize.js'
+import { sanitizeEmail, sanitizeUrl } from '../utils/sanitize.js'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
@@ -8,15 +8,6 @@ export function validateScan(req, res, next) {
     return res.status(400).json({ error: 'A valid email address is required.' })
   }
   req.validated = { email }
-  next()
-}
-
-export function validatePassword(req, res, next) {
-  const password = sanitizeText(req.body?.password, 256)
-  if (password.length < 1 || password.length > 256) {
-    return res.status(400).json({ error: 'Password must be between 1 and 256 characters.' })
-  }
-  req.validated = { password }
   next()
 }
 

@@ -91,6 +91,7 @@
 .lineText {
   color: var(--text);
 }
+.failed { color: var(--red); font-family: var(--mono); font-size: 11px; margin-left: auto; }
 
 .lineActive .lineText {
   color: var(--white);

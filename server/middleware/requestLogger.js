@@ -7,7 +7,7 @@ export function requestLogger(req, res, next) {
   const start = Date.now()
   res.on('finish', () => {
     const duration = Date.now() - start
-    const line = `${new Date().toISOString()} ${req.method} ${req.originalUrl} ${res.statusCode} ${duration}ms\n`
+    const line = `${new Date().toISOString()} ${req.method} ${res.statusCode} ${duration}ms\n`
     fs.appendFile(logFile, line, () => {})
   })
   next()

@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { analysePassword } from '../../../services/apiClient'
 import { useAsyncData } from '../../../hooks/useAsyncData'
 import styles from './PasswordChecker.module.css'
 
@@ -7,7 +6,7 @@ export default function PasswordChecker() {
   const [password, setPassword] = useState('')
   const [show, setShow] = useState(false)
   const { data: result, error, loading, execute, reset } = useAsyncData(
-    ({ signal }, value) => analysePassword(value, signal),
+    async (_, value) => analysePasswordLocally(value),
     { retries: 2, baseDelay: 250 }
   )
 
@@ -81,7 +80,7 @@ export default function PasswordChecker() {
             <div className={styles.stat}>
               <span className={styles.statLabel}>Commonly pwned</span>
               <span className={styles.statValue} style={{ color: result.pwnedLikely ? 'var(--red)' : 'var(--green)' }}>
-                {result.pwnedLikely ? 'YES' : 'No'}
+                {result.pwnedLikely ? `YES (${result.pwnedCount.toLocaleString()})` : 'No'}
               </span>
             </div>
           </div>
@@ -111,4 +110,27 @@ export default function PasswordChecker() {
       )}
     </div>
   )
+}
+
+async function analysePasswordLocally(password) {
+  const { default: zxcvbn } = await import('zxcvbn')
+  const result = zxcvbn(password)
+  const digest = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(password))
+  const hash = [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('').toUpperCase()
+  const prefix = hash.slice(0, 5)
+  const response = await fetch(`https://api.pwnedpasswords.com/range/${prefix}`, { headers: { 'Add-Padding': 'true' } })
+  if (!response.ok) throw new Error('The password breach check is unavailable right now.')
+  const suffix = hash.slice(5)
+  const line = (await response.text()).split(/\r?\n/).find(item => item.split(':')[0] === suffix)
+  const pwnedCount = line ? Number(line.split(':')[1]) : 0
+  return {
+    score: result.score * 25,
+    strength: ['Very Weak', 'Weak', 'Fair', 'Strong', 'Very Strong'][result.score],
+    crackTime: result.crack_times_display?.offline_slow_hashing_1e4_per_second || 'unknown',
+    entropy: Math.round(result.guesses_log10 * Math.log2(10)),
+    issues: result.feedback?.warning ? [result.feedback.warning] : [],
+    suggestions: result.feedback?.suggestions || [],
+    pwnedCount,
+    pwnedLikely: pwnedCount > 0,
+  }
 }

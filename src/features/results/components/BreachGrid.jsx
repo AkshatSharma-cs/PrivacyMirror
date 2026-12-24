@@ -35,6 +35,13 @@ export default function BreachGrid({ breaches }) {
             </span>
           </div>
           <div className={styles.meta}>{b.year} &middot; {b.records} records</div>
+          <div className={styles.badges}>
+            {(b.sources || (b.source ? [b.source] : [])).map(source => source === 'hibp'
+              ? <a className={styles.badge} key={source} href="https://haveibeenpwned.com" target="_blank" rel="noreferrer">HIBP</a>
+              : <span className={styles.badge} key={source}>{source === 'xposedornot' ? 'XposedOrNot' : source}</span>)}
+            {(b.sources || []).length > 1 && <span className={styles.badge}>{b.sources.length} sources</span>}
+            {b.source === 'demo' && <span className={styles.demoBadge}>DEMO DATA</span>}
+          </div>
           <div className={styles.tags}>
             {b.types.map((t, j) => (
               <span key={j} className={styles.tag}>{t}</span>

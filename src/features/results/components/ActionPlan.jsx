@@ -6,7 +6,7 @@ export default function ActionPlan({ actions }) {
       {actions.map((a, i) => (
         <div
           key={i}
-          className={styles.item}
+          className={styles.card}
           style={{ animationDelay: `${i * 0.08}s` }}
         >
           <div className={styles.num}>{String(i + 1).padStart(2, '0')}</div>

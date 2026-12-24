@@ -7,13 +7,14 @@ const LIKELIHOOD_COLOR = {
   Critical: 'var(--red)',
 }
 
-export default function ThreatIntel({ data }) {
+export default function ThreatIntel({ data, simulated = false }) {
   if (!data) {
     return <div className={styles.error}>Threat intelligence unavailable. Please retry the scan.</div>
   }
 
   return (
     <div className={styles.wrap}>
+      {simulated && <div className={styles.simulatedLabel}>SIMULATED ANALYSIS — DEMO DATA</div>}
       <div className={styles.statsRow}>
         <div className={styles.stat}>
           <span className={styles.statNum} style={{ color: data.darkWebMentions > 10 ? 'var(--red)' : 'var(--orange)' }}>
@@ -65,6 +66,7 @@ export default function ThreatIntel({ data }) {
         <span className={styles.urgentIcon} aria-hidden="true">!</span>
         <span>{data.recommendation}</span>
       </div>
+      <footer className={styles.disclaimer}>Estimates, not live dark-web monitoring.</footer>
     </div>
   )
 }

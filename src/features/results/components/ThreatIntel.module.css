@@ -106,3 +106,5 @@
   flex-shrink: 0;
   font-size: 16px;
 }
+.disclaimer { color: var(--text-dim); font: 10px var(--mono); text-align: right; }
+.simulatedLabel { color: var(--yellow); font: 700 10px var(--mono); letter-spacing: 0.12em; }

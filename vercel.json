@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "https://privacy-mirror.onrender.com/api/$1" },
+    { "source": "/health", "destination": "https://privacy-mirror.onrender.com/health" }
+  ]
+}

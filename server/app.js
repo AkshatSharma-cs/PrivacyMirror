@@ -57,10 +57,10 @@ export function createApp(env) {
   })
 
   app.use((error, req, res, next) => {
-    console.error(error.message)
     if (error.message.includes('CORS')) {
       return res.status(403).json({ error: 'Origin not allowed.' })
     }
+    console.error(error?.name || 'RequestError')
     if (error.publicMessage && error.statusCode) {
       return res.status(error.statusCode).json({ error: error.publicMessage })
     }

@@ -1,5 +1,8 @@
-"node_modules\ndist\n.env" 
+node_modules/
+dist/
 .env
-".env" 
-node_modules
-dist
+.env.*
+*.log
+server-requests.log
+server-crash.log
+api-debug*.log

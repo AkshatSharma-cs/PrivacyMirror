@@ -1,7 +1,12 @@
 export function createRateLimiter({ windowMs, max, message }) {
   const buckets = new Map()
+  const sweep = setInterval(() => {
+    const now = Date.now()
+    for (const [key, bucket] of buckets) if (now > bucket.resetAt) buckets.delete(key)
+  }, Math.max(windowMs, 1))
+  sweep.unref?.()
 
-  return function rateLimiter(req, res, next) {
+  function rateLimiter(req, res, next) {
     const now = Date.now()
     const key = req.ip || req.socket.remoteAddress || 'unknown'
     const bucket = buckets.get(key)
@@ -22,4 +27,6 @@ export function createRateLimiter({ windowMs, max, message }) {
 
     next()
   }
+  rateLimiter.buckets = buckets
+  return rateLimiter
 }
